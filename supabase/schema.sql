@@ -54,12 +54,20 @@ CREATE POLICY "Public insert reviews" ON reviews
 CREATE POLICY "Public update reviews" ON reviews
   FOR UPDATE USING (true);
 
--- ── Storage bucket ────────────────────────────────────────────────────────
--- Run this separately or via Supabase dashboard:
--- 1. Create a bucket named "destinations"
--- 2. Set it to Public
--- 3. Add the following storage policy for public read access.
---
--- INSERT INTO storage.buckets (id, name, public)
--- VALUES ('destinations', 'destinations', true)
--- ON CONFLICT (id) DO NOTHING;
+-- ── Storage bucket + policies ─────────────────────────────────────────────
+-- Image upload fails with "row-level security policy" if this step is skipped.
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('destinations', 'destinations', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+CREATE POLICY "Public read destination images" ON storage.objects
+  FOR SELECT USING (bucket_id = 'destinations');
+
+CREATE POLICY "Public upload destination images" ON storage.objects
+  FOR INSERT WITH CHECK (bucket_id = 'destinations');
+
+CREATE POLICY "Public update destination images" ON storage.objects
+  FOR UPDATE USING (bucket_id = 'destinations');
+
+CREATE POLICY "Public delete destination images" ON storage.objects
+  FOR DELETE USING (bucket_id = 'destinations');

@@ -21,22 +21,22 @@ Open `.env.local` and fill in:
 | Variable | Where to find it |
 |---|---|
 | `VITE_SUPABASE_URL` | Supabase Dashboard → Project Settings → API |
-| `VITE_SUPABASE_ANON_KEY` | Supabase Dashboard → Project Settings → API |
+| `VITE_SUPABASE_ANON_KEY` | Supabase Dashboard → Project Settings → API → **anon JWT key** (`eyJ...`). Do not use the `sb_publishable_` key — Edge Functions require the JWT. |
 | `OPENROUTER_API_KEY` | https://openrouter.ai/keys (for Edge Function only) |
 
 ### 3. Set up the Supabase database
 1. Go to your [Supabase project](https://app.supabase.com) → SQL Editor.
-2. Paste and run the contents of `supabase/schema.sql`.
-3. Create a **Storage bucket** named `destinations` and set it to **Public**.
+2. Paste and run the **entire** contents of `supabase/schema.sql` (tables, RLS, and storage bucket/policies).
 
 ### 4. Deploy the Edge Function
 ```bash
 # Install Supabase CLI if not already: https://supabase.com/docs/guides/cli
 supabase login
-supabase link --project-ref YOUR_PROJECT_REF
+supabase link --project-ref YOUR_PROJECT_REF   # ref = part before .supabase.co in your Project URL
 
-# Set the OpenRouter API key as a secret
+# Set secrets (OpenRouter key is server-side only)
 supabase secrets set OPENROUTER_API_KEY=your_key_here
+supabase secrets set OPENROUTER_MODEL=google/gemini-2.5-flash
 
 # Deploy the function
 supabase functions deploy summarize-review
