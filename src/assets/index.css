@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-neutral-bg text-neutral-text font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Primary button */
+  .btn-primary {
+    @apply bg-brand-teal text-white font-semibold px-4 py-2 rounded-lg
+           hover:bg-teal-700 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary / ghost button */
+  .btn-ghost {
+    @apply border border-brand-teal text-brand-teal font-semibold px-4 py-2 rounded-lg
+           hover:bg-teal-50 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply bg-error text-white font-semibold px-4 py-2 rounded-lg
+           hover:bg-red-700 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Form input */
+  .input {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2
+           focus:outline-none focus:ring-2 focus:ring-brand-teal
+           bg-white text-neutral-text transition-shadow;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300;
+  }
+
+  /* Sentiment badge */
+  .badge-positive { @apply bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full; }
+  .badge-neutral   { @apply bg-slate-100 text-slate-600 text-xs font-semibold px-2 py-0.5 rounded-full; }
+  .badge-negative  { @apply bg-red-100 text-red-600  text-xs font-semibold px-2 py-0.5 rounded-full; }
+}
